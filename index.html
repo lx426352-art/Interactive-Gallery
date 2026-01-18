@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Vietnam Travel Gallery</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    #image {
+      width: 400px;
+      height: 250px;
+      border: 2px solid black;
+      margin: auto;
+      margin-bottom: 20px;
+      background-color: #ddd;
+      background-size: cover;
+      background-position: center;
+      line-height: 250px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .gallery img {
+      width: 120px;
+      height: 80px;
+      margin: 10px;
+      border: 2px solid gray;
+      cursor: pointer;
+    }
+
+    .gallery img:focus {
+      border: 3px solid blue;
+      outline: none;
+    }
+  </style>
+
+  <script>
+    function upDate(previewPic) {
+      console.log("Mouse over or focus triggered");
+      let display = document.getElementById("image");
+      display.style.backgroundImage = "url('" + previewPic.src + "')";
+      display.innerHTML = previewPic.alt;
+    }
+
+    function unDo() {
+      console.log("Mouse leave or blur triggered");
+      let display = document.getElementById("image");
+      display.style.backgroundImage = "";
+      display.innerHTML = "Di chuột hoặc nhấn Tab vào ảnh bên dưới";
+    }
+
+    function addTabIndex() {
+      console.log("Page loaded");
+      let images = document.querySelectorAll(".gallery img");
+      for (let i = 0; i < images.length; i++) {
+        images[i].setAttribute("tabindex", "0");
+      }
+    }
+  </script>
+</head>
+
+<body onload="addTabIndex()">
+
+  <h1>Vietnam Travel Gallery</h1>
+  <h2>Thư viện ảnh du lịch Việt Nam</h2>
+
+  <div id="image">
+    Di chuột hoặc nhấn Tab vào ảnh bên dưới
+  </div>
+
+  <div class="gallery">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/Ha_Long_Bay.jpg"
+         alt="Vịnh Hạ Long với núi đá vôi và nước xanh"
+         onmouseover="upDate(this)"
+         onmouseleave="unDo()"
+         onfocus="upDate(this)"
+         onblur="unDo()">
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Hoi_An_old_town.jpg"
+         alt="Phố cổ Hội An với đèn lồng"
+         onmouseover="upDate(this)"
+         onmouseleave="unDo()"
+         onfocus="upDate(this)"
+         onblur="unDo()">
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Da_Nang_city.jpg"
+         alt="Thành phố Đà Nẵng nhìn từ trên cao"
+         onmouseover="upDate(this)"
+         onmouseleave="unDo()"
+         onfocus="upDate(this)"
+         onblur="unDo()">
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/02/Hue_Imperial_City.jpg"
+         alt="Kinh thành Huế cổ kính"
+         onmouseover="upDate(this)"
+         onmouseleave="unDo()"
+         onfocus="upDate(this)"
+         onblur="unDo()">
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/4/47/Sa_Pa_terraced_fields.jpg"
+         alt="Ruộng bậc thang Sa Pa"
+         onmouseover="upDate(this)"
+         onmouseleave="unDo()"
+         onfocus="upDate(this)"
+         onblur="unDo()">
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/5/59/Ho_Chi_Minh_City_skyline.jpg"
+         alt="Toàn cảnh TP Hồ Chí Minh về đêm"
+         onmouseover="upDate(this)"
+         onmouseleave="unDo()"
+         onfocus="upDate(this)"
+         onblur="unDo()">
+  </div>
+
+</body>
+</html>
